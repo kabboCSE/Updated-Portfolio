@@ -1,71 +1,120 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import { SKILLS } from "@/lib/data";
-import { cn } from "@/lib/utils";
 import { Skill } from "@/lib/types";
-import { Icon } from "@gravity-ui/uikit";
+
+const SKILL_GROUPS: {
+  id: NonNullable<Skill["category"]>;
+  index: string;
+  title: string;
+  subtitle: string;
+}[] = [
+  {
+    id: "qa",
+    index: "01",
+    title: "Quality Assurance",
+    subtitle: "Structured verification across functional, API, and performance layers.",
+  },
+  {
+    id: "automation",
+    index: "02",
+    title: "Automation & Tooling",
+    subtitle: "Repeatable test suites, load diagnostics, and defect workflows.",
+  },
+  {
+    id: "engineering",
+    index: "03",
+    title: "Engineering & MERN",
+    subtitle: "Full-stack web development, scripting, and database foundations.",
+  },
+];
 
 export const TechStack = () => {
-  // Duplicate skills for seamless infinite scroll
-  const scrollSkills = [...SKILLS, ...SKILLS];
-
-  const renderIcon = (skill: Skill) => {
-    const IconComponent = skill.icon;
-
-    // Handle Gravity UI icons (objects with 'data' or specific structure)
-    if (typeof IconComponent === "object" && "data" in IconComponent) {
-      return (
-        <Icon
-          data={IconComponent as any}
-          size={28}
-          className="transition-colors duration-300 text-zinc-400 group-hover/item:text-[var(--brand-color)]"
-          style={{ "--brand-color": skill.color } as React.CSSProperties}
-        />
-      );
-    }
-
-    // Handle React components (Lucide, React Icons)
-    return (
-      <IconComponent
-        size={28}
-        className="transition-colors duration-300 text-zinc-400 group-hover/item:text-[var(--brand-color)]"
-        style={{ "--brand-color": skill.color } as React.CSSProperties}
-      />
-    );
-  };
-
   return (
-    <section className="py-12 px-4 overflow-hidden bg-zinc-950">
-      <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-white to-white/50 mb-4">
-          Testing Ecosystem
-        </h2>
-        <p className="text-zinc-400">Tools & Technologies I work with daily</p>
-      </div>
-
-      <div className="relative flex w-full max-w-7xl mx-auto overflow-hidden mask-linear-gradient group">
-        <div className="flex animate-infinite-scroll gap-8 min-w-full group-hover:[animation-play-state:paused] py-4">
-          {scrollSkills.map((skill, index) => (
-            <div
-              key={`${skill.name}-${index}`}
-              className="relative flex items-center gap-3 px-6 py-4 rounded-xl bg-zinc-900/50 border border-white/10 backdrop-blur-sm whitespace-nowrap transition-all duration-300 hover:border-white/20 hover:scale-110 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] group/item"
+    <section
+      aria-labelledby="skills-heading"
+      className="py-24 sm:py-32 px-4 sm:px-6 editorial-divider"
+    >
+      <div className="mx-auto max-w-6xl">
+        {/* Editorial Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
+        >
+          <div>
+            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--accent)] block mb-3">
+              01 / Capabilities
+            </span>
+            <h2
+              id="skills-heading"
+              className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--text-primary)]"
             >
-              <skill.icon
-                size={28}
-                className="transition-colors duration-300 text-zinc-400 group-hover/item:text-[var(--brand-color)]"
-                style={{ "--brand-color": skill.color } as React.CSSProperties}
-              />
-              <span className="font-medium text-lg text-zinc-200 group-hover/item:text-white transition-colors">
-                {skill.name}
-              </span>
-            </div>
-          ))}
-        </div>
+              Testing &amp; Engineering Stack
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-md leading-relaxed">
+            Bridging rigorous quality assurance practices with modern full-stack
+            web development and browser automation.
+          </p>
+        </motion.div>
 
-        {/* Shadow overlays for smooth fade effect at edges */}
-        <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-zinc-950 to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-zinc-950 to-transparent z-10 pointer-events-none" />
+        {/* 3-Column Categorized Architecture */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {SKILL_GROUPS.map((group, groupIdx) => {
+            const items = SKILLS.filter((s) => s.category === group.id);
+
+            return (
+              <motion.div
+                key={group.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.45, delay: groupIdx * 0.08 }}
+                className="surface-panel rounded-2xl p-6 sm:p-7 flex flex-col"
+              >
+                <div className="flex items-baseline justify-between gap-4 pb-5 mb-6 border-b border-[var(--border-subtle)]">
+                  <div>
+                    <h3 className="font-display text-xl font-semibold text-[var(--text-primary)] mb-1.5">
+                      {group.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                      {group.subtitle}
+                    </p>
+                  </div>
+                  <span className="font-mono-tech text-xs text-[var(--text-muted)] shrink-0">
+                    {group.index}
+                  </span>
+                </div>
+
+                <ul className="flex flex-wrap gap-2.5 mt-auto">
+                  {items.map((skill) => {
+                    const IconComponent = skill.icon;
+                    return (
+                      <li
+                        key={skill.name}
+                        className="group/item inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[var(--bg-canvas)]/70 border border-[var(--border-subtle)] hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)] transition-colors duration-200"
+                      >
+                        <IconComponent
+                          size={15}
+                          className="text-[var(--text-muted)] group-hover/item:text-[var(--accent)] transition-colors duration-200 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span className="text-xs sm:text-sm font-medium text-[var(--text-secondary)] group-hover/item:text-[var(--text-primary)] transition-colors">
+                          {skill.name}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

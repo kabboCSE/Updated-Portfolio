@@ -5,6 +5,7 @@ export interface Skill {
   name: string;
   icon: LucideIcon | IconType | any;
   color: string;
+  category?: "qa" | "automation" | "engineering";
 }
 
 export interface Experience {

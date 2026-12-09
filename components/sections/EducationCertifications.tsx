@@ -2,181 +2,169 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { GraduationCap, Award, ArrowUpRight, Quote } from "lucide-react";
 import { CERTIFICATIONS, EDUCATION, ACHIEVEMENTS } from "@/lib/data";
-import { GraduationCap, Award, Calendar, BookOpen, Trophy, Sparkles, Bug } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 export const EducationCertifications = () => {
-    return (
-        <section className="py-24 px-8 max-w-[90rem] mx-auto bg-zinc-950/50 rounded-[3rem] border border-white/5 my-20">
-            <div className="text-center mb-20">
-                <h2 className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-white to-white/50 mb-6 uppercase tracking-tighter">
-                    Credentials
-                </h2>
-                <div className="h-1.5 w-24 bg-blue-600 mx-auto rounded-full mb-6 shadow-[0_0_15px_rgba(37,99,235,0.8)]" />
-                <p className="text-zinc-400 text-lg">Academic Foundation & Professional Milestones</p>
+  return (
+    <section
+      aria-labelledby="credentials-heading"
+      className="py-24 sm:py-32 px-4 sm:px-6 editorial-divider"
+    >
+      <div className="mx-auto max-w-6xl">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
+        >
+          <div>
+            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--accent)] block mb-3">
+              04 / Background
+            </span>
+            <h2
+              id="credentials-heading"
+              className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--text-primary)]"
+            >
+              Education &amp; Credentials
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-md leading-relaxed">
+            Academic grounding in Computer Science paired with specialized
+            training in QA, cybersecurity, and full-stack engineering.
+          </p>
+        </motion.div>
+
+        {/* Two-Column Editorial Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mb-14">
+          {/* Education Column (6 cols) */}
+          <div className="lg:col-span-6 flex flex-col">
+            <div className="flex items-center gap-2.5 mb-6">
+              <GraduationCap size={18} className="text-[var(--accent)]" aria-hidden="true" />
+              <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                Academic Education
+              </h3>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20">
-                {/* Education Column */}
-                <div className="space-y-10">
-                    <div className="flex items-center gap-4 mb-8">
-                        <div className="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20">
-                            <GraduationCap className="w-8 h-8 text-blue-400" />
-                        </div>
-                        <h3 className="text-3xl font-bold text-white tracking-tight">Education</h3>
-                    </div>
+            <div className="space-y-4">
+              {EDUCATION.map((edu, index) => (
+                <motion.div
+                  key={edu.degree}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  className="surface-panel-interactive rounded-2xl p-6"
+                >
+                  <div className="flex items-start justify-between gap-4 mb-2.5">
+                    <h4 className="font-display text-lg sm:text-xl font-semibold text-[var(--text-primary)] leading-snug">
+                      {edu.degree}
+                    </h4>
+                    <span className="font-mono-tech text-xs px-2.5 py-1 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] shrink-0">
+                      {edu.year}
+                    </span>
+                  </div>
+                  <p className="text-sm sm:text-base text-[var(--text-secondary)] mb-4">
+                    {edu.institution}
+                  </p>
+                  <span className="inline-block font-mono-tech text-xs text-[var(--text-muted)] px-2.5 py-1 rounded-md bg-[var(--bg-canvas)]/80 border border-[var(--border-subtle)]">
+                    {edu.result}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
 
-                    <div className="space-y-6">
-                        {EDUCATION.map((edu, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ delay: index * 0.1 }}
-                                viewport={{ once: true }}
-                                className="group relative overflow-hidden bg-zinc-900/40 backdrop-blur-md border border-white/5 p-8 rounded-[2rem] hover:border-blue-500/30 transition-all duration-500 hover:shadow-[0_0_50px_rgba(37,99,235,0.05)]"
-                            >
-                                {/* Blue Hue on hover */}
-                                <div className="absolute inset-0 bg-blue-500/0 group-hover:bg-blue-500/[0.02] transition-colors duration-500" />
-
-                                <div className="absolute bottom-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity pointer-events-none">
-                                    <GraduationCap className="w-24 h-24 text-white" />
-                                </div>
-
-                                <div className="relative z-10">
-                                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-                                        <h4 className="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors">
-                                            {edu.degree}
-                                        </h4>
-                                        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-mono whitespace-nowrap">
-                                            <Calendar className="w-3.5 h-3.5" />
-                                            {edu.year}
-                                        </span>
-                                    </div>
-                                    <p className="text-zinc-300 text-lg font-medium mb-4 flex items-center gap-2">
-                                        <BookOpen className="w-4 h-4 text-zinc-500" />
-                                        {edu.institution}
-                                    </p>
-                                    <div className="inline-block px-4 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-400 font-mono text-sm">
-                                        {edu.result}
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Certifications Column */}
-                <div className="space-y-10">
-                    <div className="flex items-center gap-4 mb-8">
-                        <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20">
-                            <Award className="w-8 h-8 text-amber-400" />
-                        </div>
-                        <h3 className="text-3xl font-bold text-white tracking-tight">Certifications</h3>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-6">
-                        {CERTIFICATIONS.map((cert, index) => {
-                            // Map bg color to text color for hover precisely
-                            const colorMap: { [key: string]: string } = {
-                                "bg-blue-500": "group-hover:text-blue-400",
-                                "bg-blue-600": "group-hover:text-blue-400",
-                                "bg-amber-500": "group-hover:text-amber-400",
-                                "bg-amber-600": "group-hover:text-amber-400",
-                                "bg-purple-500": "group-hover:text-purple-400",
-                                "bg-purple-600": "group-hover:text-purple-400",
-                                "bg-orange-500": "group-hover:text-orange-400",
-                                "bg-orange-600": "group-hover:text-orange-400",
-                                "bg-green-500": "group-hover:text-green-400",
-                                "bg-red-500": "group-hover:text-red-400",
-                                "bg-indigo-600": "group-hover:text-indigo-400"
-                            };
-                            const hoverTextColor = colorMap[cert.color] || "group-hover:text-amber-400";
-
-                            return (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: index * 0.1 }}
-                                    viewport={{ once: true }}
-                                    className="group relative overflow-hidden bg-zinc-900/40 backdrop-blur-md border border-white/5 p-8 rounded-[2rem] hover:border-amber-500/30 transition-all duration-500 hover:shadow-[0_0_50px_rgba(245,158,11,0.05)]"
-                                >
-                                    {/* Yellow Hue on hover */}
-                                    <div className="absolute inset-0 bg-amber-500/0 group-hover:bg-amber-500/[0.02] transition-colors duration-500" />
-
-                                    <div className="absolute -top-10 -right-10 w-32 h-32 bg-amber-500/20 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                                    {/* Award Icon aligned with the title block */}
-                                    <div className="absolute top-8 right-8 text-white/5 group-hover:text-amber-500/20 transition-colors pointer-events-none">
-                                        <Award className="w-20 h-20" />
-                                    </div>
-
-                                    <div className="relative z-10 flex flex-col h-full justify-between gap-6">
-                                        <div>
-                                            <h4 className={cn("text-xl font-bold text-white mb-2 leading-tight transition-colors", hoverTextColor)}>
-                                                {cert.link ? (
-                                                    <a href={cert.link} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                                                        {cert.name}
-                                                    </a>
-                                                ) : (
-                                                    cert.name
-                                                )}
-                                            </h4>
-                                            <div className="text-zinc-400 font-medium flex items-center gap-2">
-                                                <div className={cn("w-2 h-2 rounded-full", cert.color)} />
-                                                {cert.issuer}
-                                            </div>
-                                        </div>
-                                        <div className="flex justify-start text-[11px] tracking-widest font-mono text-zinc-500 uppercase border-t border-white/5 pt-4">
-                                            Issue Date: {cert.year}
-                                        </div>
-                                    </div>
-                                </motion.div>
-                            );
-                        })}
-                    </div>
-                </div>
+          {/* Certifications Column (6 cols) */}
+          <div className="lg:col-span-6 flex flex-col">
+            <div className="flex items-center gap-2.5 mb-6">
+              <Award size={18} className="text-[var(--accent)]" aria-hidden="true" />
+              <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                Certifications
+              </h3>
             </div>
 
-            {/* Achievements Section */}
-            {ACHIEVEMENTS && ACHIEVEMENTS.length > 0 && (
-                <div className="pt-20 border-t border-white/5">
-                    <div className="flex items-center justify-center gap-4 mb-12 text-center">
-                        <div className="p-3 rounded-2xl bg-[#ff0045]/10 border border-[#ff0045]/20">
-                            <Trophy className="w-8 h-8 text-[#ff0045]" />
-                        </div>
-                        <h3 className="text-3xl font-bold text-white tracking-tight">Motivation</h3>
+            <div className="surface-panel rounded-2xl divide-y divide-[var(--border-subtle)] overflow-hidden">
+              {CERTIFICATIONS.map((cert, index) => {
+                const content = (
+                  <div className="p-6 flex items-start justify-between gap-4 hover:bg-[var(--bg-surface-hover)] transition-colors group">
+                    <div>
+                      <h4 className="font-display text-base sm:text-lg font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors leading-snug mb-1.5">
+                        {cert.name}
+                      </h4>
+                      <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[var(--text-secondary)]">
+                        <span>{cert.issuer}</span>
+                        <span className="text-[var(--border-strong)]" aria-hidden="true">
+                          /
+                        </span>
+                        <span className="font-mono-tech text-xs text-[var(--text-muted)]">
+                          {cert.year}
+                        </span>
+                      </div>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-6 max-w-5xl mx-auto">
-                        {ACHIEVEMENTS.map((ach, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                transition={{ delay: index * 0.1 }}
-                                viewport={{ once: true }}
-                                className="group relative overflow-hidden bg-gradient-to-br from-zinc-900/60 to-zinc-900/20 backdrop-blur-md border border-[#ff0045]/10 p-8 rounded-[2.5rem] hover:border-[#ff0045]/30 transition-all duration-500 text-center"
-                            >
-                                <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(255,0,69,0.05),transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity" />
+                    {cert.link && (
+                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--border-subtle)] text-[var(--text-muted)] group-hover:text-[var(--accent)] group-hover:border-[var(--accent-border)] transition-colors shrink-0 mt-0.5">
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </span>
+                    )}
+                  </div>
+                );
 
-                                <Sparkles className="w-6 h-6 text-[#ff0045] mx-auto mb-4 animate-pulse" />
-                                <h4 className="text-2xl font-bold text-white mb-3 group-hover:text-[#ff0045] transition-colors">
-                                    {ach.title}
-                                </h4>
-                                <p className="text-zinc-400 text-lg leading-relaxed max-w-4xl mx-auto">
-                                    {ach.description}
-                                </p>
-                                <div className="mt-6 inline-block px-4 py-1.5 rounded-full bg-[#ff0045]/10 border border-[#ff0045]/20 text-[#ff0045] font-mono text-sm">
-                                    Year: {ach.year}
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
+                return (
+                  <motion.div
+                    key={cert.name}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-60px" }}
+                    transition={{ duration: 0.4, delay: index * 0.06 }}
+                  >
+                    {cert.link ? (
+                      <a
+                        href={cert.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block"
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      content
+                    )}
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Editorial Philosophy Pull-Quote */}
+        {ACHIEVEMENTS && ACHIEVEMENTS.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5 }}
+            className="surface-panel rounded-2xl p-8 sm:p-10 border-l-2 border-l-[var(--accent)]"
+          >
+            {ACHIEVEMENTS.map((ach, index) => (
+              <div key={index} className="max-w-3xl">
+                <div className="flex items-center gap-2.5 mb-4">
+                  <Quote size={16} className="text-[var(--accent)]" aria-hidden="true" />
+                  <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
+                    {ach.title}
+                  </span>
                 </div>
-            )}
-        </section>
-    );
+                <blockquote className="font-display text-xl sm:text-2xl text-[var(--text-primary)] leading-relaxed font-medium">
+                  &ldquo;{ach.description}&rdquo;
+                </blockquote>
+              </div>
+            ))}
+          </motion.div>
+        )}
+      </div>
+    </section>
+  );
 };

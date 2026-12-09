@@ -76,30 +76,33 @@ export const PROFILE = {
 
 export const SKILLS = [
   // Testing Methodologies
-  { name: "Manual Testing", icon: CheckSquare, color: "#4CAF50" },
-  { name: "API Testing", icon: Webhook, color: "#FF6C37" },
-  { name: "Regression Testing", icon: RefreshCw, color: "#2196F3" },
-  { name: "End-to-End Testing", icon: UserCheck, color: "#E91E63" },
-  { name: "Performance Testing", icon: Activity, color: "#F44336" },
-  { name: "Functional Testing", icon: ListChecks, color: "#8BC34A" },
-  { name: "Bug Reporting", icon: Bug, color: "#F44336" },
-  // Tools
-  { name: "Jira", icon: SiJira, color: "#0052CC" },
-  { name: "Postman", icon: SiPostman, color: "#FF6C37" },
-  { name: "Newman", icon: SiPostman, color: "#3C873A" },
-  { name: "JMeter", icon: SiApachejmeter, color: "#D22128" },
-  { name: "Selenium", icon: SiSelenium, color: "#43B02A" },
-  { name: "Playwright", icon: Clapperboard, color: "#2EAD33" },
-  { name: "Appium", icon: Cpu, color: "#81C784" },
-  { name: "Git", icon: SiGit, color: "#F05032" },
-  // Programming
-  { name: "Python", icon: SiPython, color: "#3776AB" },
-  { name: "Java", icon: Cpu, color: "#007396" },
-  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
-  { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
-  // Databases
-  { name: "MySQL", icon: SiMysql, color: "#4479A1" },
-  { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+  { name: "Manual Testing", icon: CheckSquare, color: "#4CAF50", category: "qa" as const },
+  { name: "API Testing", icon: Webhook, color: "#FF6C37", category: "qa" as const },
+  { name: "Regression Testing", icon: RefreshCw, color: "#2196F3", category: "qa" as const },
+  { name: "End-to-End Testing", icon: UserCheck, color: "#E91E63", category: "qa" as const },
+  { name: "Performance Testing", icon: Activity, color: "#F44336", category: "qa" as const },
+  { name: "Functional Testing", icon: ListChecks, color: "#8BC34A", category: "qa" as const },
+  { name: "Test Documentation", icon: FileText, color: "#34D399", category: "qa" as const },
+  { name: "Bug Reporting", icon: Bug, color: "#F44336", category: "qa" as const },
+  // Automation & QA Tools
+  { name: "Playwright", icon: Clapperboard, color: "#2EAD33", category: "automation" as const },
+  { name: "Selenium", icon: SiSelenium, color: "#43B02A", category: "automation" as const },
+  { name: "Appium", icon: Cpu, color: "#81C784", category: "automation" as const },
+  { name: "Postman", icon: SiPostman, color: "#FF6C37", category: "automation" as const },
+  { name: "Newman", icon: SiPostman, color: "#3C873A", category: "automation" as const },
+  { name: "JMeter", icon: SiApachejmeter, color: "#D22128", category: "automation" as const },
+  { name: "Jira", icon: SiJira, color: "#0052CC", category: "automation" as const },
+  { name: "Git", icon: SiGit, color: "#F05032", category: "automation" as const },
+  // Programming, MERN & Databases
+  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", category: "engineering" as const },
+  { name: "TypeScript", icon: SiTypescript, color: "#3178C6", category: "engineering" as const },
+  { name: "React", icon: SiReact, color: "#61DAFB", category: "engineering" as const },
+  { name: "Node.js", icon: SiNodedotjs, color: "#339933", category: "engineering" as const },
+  { name: "Express", icon: SiExpress, color: "#E4E4E7", category: "engineering" as const },
+  { name: "MongoDB", icon: SiMongodb, color: "#47A248", category: "engineering" as const },
+  { name: "MySQL", icon: SiMysql, color: "#4479A1", category: "engineering" as const },
+  { name: "Python", icon: SiPython, color: "#3776AB", category: "engineering" as const },
+  { name: "Java", icon: Cpu, color: "#007396", category: "engineering" as const },
 ];
 
 export const EXPERIENCE = [

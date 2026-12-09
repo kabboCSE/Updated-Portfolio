@@ -1,56 +1,82 @@
 import React from "react";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { getSortedPostsData } from "@/lib/posts";
 import { PostCard } from "@/components/sections/PostCard";
-import { BookOpen } from "lucide-react";
 
 export const metadata = {
-    title: "Articles | MD Hasan Al Rashid",
-    description: "Read my latest thoughts on software engineering, SQA, and technology.",
+  title: "Articles | Md. Shahriar Kabbo",
+  description:
+    "Technical guides, QA methodologies, and insights on software testing, automation, and web engineering.",
 };
 
 export default function PostsPage() {
-    const posts = getSortedPostsData();
+  const posts = getSortedPostsData();
 
-    return (
-        <main className="relative bg-zinc-950 min-h-screen selection:bg-blue-500/30 selection:text-white">
-            {/* Background Gradient Mesh */}
-            <div className="fixed inset-0 z-0 pointer-events-none">
-                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[100px]" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-500/10 rounded-full blur-[100px]" />
-            </div>
+  return (
+    <div className="relative min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] selection:bg-[#34d399]/25 selection:text-[#f4f3ef]">
+      {/* Subtle architectural grid */}
+      <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+        <div className="absolute inset-0 bg-editorial-grid opacity-70" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 70% 45% at 50% -10%, rgba(52, 211, 153, 0.08), transparent 70%)",
+          }}
+        />
+      </div>
 
-            <Navbar />
+      <Navbar />
 
-            <div className="relative z-10 pt-32 pb-20 px-6 max-w-7xl mx-auto">
-                <div className="flex flex-col items-center text-center mb-16">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-medium text-blue-400 uppercase tracking-widest mb-6 focus:outline-none">
-                        <BookOpen size={14} />
-                        Writings
-                    </div>
-                    <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white tracking-tight">
-                        Latest <span className="text-blue-500">Articles</span>
-                    </h1>
-                    <p className="text-zinc-400 max-w-2xl text-lg">
-                        A small collection of guides, technical insights, and thoughts on the evolving web landscape.
-                    </p>
-                </div>
+      <main className="relative z-10 pt-32 sm:pt-36 pb-20 px-4 sm:px-6 max-w-6xl mx-auto">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors mb-10 group"
+        >
+          <ArrowLeft
+            size={15}
+            className="group-hover:-translate-x-1 transition-transform"
+            aria-hidden="true"
+          />
+          Back to portfolio
+        </Link>
 
-                {posts.length > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {posts.map((post) => (
-                            <PostCard key={post.slug} post={post} />
-                        ))}
-                    </div>
-                ) : (
-                    <div className="text-center py-20 glass-card rounded-3xl">
-                        <p className="text-zinc-500 text-lg">No articles added yet. Stay tuned!</p>
-                    </div>
-                )}
-            </div>
+        <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 mb-12 border-b border-[var(--border-subtle)]">
+          <div>
+            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--accent)] block mb-3">
+              Writings &amp; Notes
+            </span>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-[var(--text-primary)] tracking-tight">
+              Articles
+            </h1>
+          </div>
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-md leading-relaxed">
+            Practical guides and technical reflections on software quality
+            assurance, test automation, APIs, and modern engineering workflows.
+          </p>
+        </header>
 
-            <Footer />
-        </main>
-    );
+        {posts.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {posts.map((post) => (
+              <PostCard key={post.slug} post={post} />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-20 surface-panel rounded-2xl">
+            <p className="text-[var(--text-muted)] text-base">
+              No articles published yet. Stay tuned.
+            </p>
+          </div>
+        )}
+      </main>
+
+      <div className="relative z-10">
+        <Footer />
+      </div>
+    </div>
+  );
 }

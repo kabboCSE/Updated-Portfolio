@@ -1,22 +1,35 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-// import { ThemeProvider } from "@gravity-ui/uikit"; // Temporarily disabled for build fix
-// import "@gravity-ui/uikit/styles/styles.css";
+import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { CustomCursor } from "@/components/layout/CustomCursor";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Shahriar Kabbo | SQA Engineer",
+  title: "Md. Shahriar Kabbo | SQA Engineer & Full-Stack Developer",
   description:
-    "Senior SQA Engineer Portfolio - Selenium, Appium, Cypress Automation.",
+    "Portfolio of Md. Shahriar Kabbo — Junior SQA Engineer and MERN Stack Developer specializing in manual testing, API testing, Playwright automation, and full-stack web engineering.",
   icons: {
     icon: "/favicon.png",
   },
 };
-
-import { CustomCursor } from "@/components/layout/CustomCursor";
 
 export default function RootLayout({
   children,
@@ -24,11 +37,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={cn(
+        "dark",
+        spaceGrotesk.variable,
+        plusJakarta.variable,
+        jetbrainsMono.variable
+      )}
+      suppressHydrationWarning
+    >
       <body
         className={cn(
-          inter.variable,
-          "bg-zinc-950 text-white antialiased md:cursor-none",
+          "bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans antialiased md:cursor-none"
         )}
         suppressHydrationWarning
       >
